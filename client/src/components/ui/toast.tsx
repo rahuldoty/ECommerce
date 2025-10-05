@@ -48,7 +48,7 @@ type ToastProps = React.ComponentPropsWithoutRef<typeof ToastPrimitives.Root> &
 const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
   ({ className, variant, ...props }, ref) => (
     <ToastPrimitives.Root
-      ref={ref}
+      ref={ref as React.Ref<HTMLLIElement>}
       className={cn(toastVariants({ variant }), className ?? "")}
       {...props}
     />

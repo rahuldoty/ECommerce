@@ -32,7 +32,7 @@ function ProductFilter({ filters, handleFilter }: ProductFilterProps) {
         <h2 className="text-lg font-extrabold">Filters</h2>
       </div>
       <div className="p-4 space-y-4">
-        {Object.keys(filterOptions).map((keyItem) => (
+        {(Object.keys(filterOptions) as Array<keyof typeof filterOptions>).map((keyItem) => (
           <Fragment key={keyItem}>
             <div>
               <h3 className="text-base font-bold">{keyItem}</h3>

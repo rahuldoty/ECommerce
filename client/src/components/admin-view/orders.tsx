@@ -11,7 +11,7 @@ import {
   TableRow,
 } from "../ui/table";
 
-import AdminOrderDetailsView from "./Order-details";
+import AdminOrderDetailsView from "./order-details";
 import { useDispatch, useSelector } from "react-redux";
 import {
   getAllOrdersForAdmin,

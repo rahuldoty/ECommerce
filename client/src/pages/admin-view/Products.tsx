@@ -19,7 +19,7 @@ import {
 } from "@/store/admin/products-slice";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/store/store";
-import AdminProductTile from "@/components/admin-view/Product-tile";
+import AdminProductTile from "@/components/admin-view/product-tile";
 
 // ---------------- Types ----------------
 export interface Product {

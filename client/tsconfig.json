@@ -5,18 +5,32 @@
     "module": "esnext",
     "jsx": "react-jsx",
     "jsxImportSource": "react",
-    "lib": ["DOM", "ESNext"],
+    "lib": [
+      "DOM",
+      "ESNext"
+    ],
     "allowJs": true,
     "esModuleInterop": true,
     "strict": true,
     "skipLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": [
+        "src/*"
+      ]
     },
-    "types": ["vite/client", "react", "react-dom"],
-    "ignoreDeprecations": "6.0"
+    "types": [
+      "vite/client",
+      "react",
+      "react-dom"
+    ],
+    "ignoreDeprecations": "5.0"
   },
-  "include": ["src"],
-  "exclude": ["node_modules", "dist"]
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
 }

@@ -21,7 +21,7 @@ interface FormControlOption {
 
 type ComponentType = "input" | "select" | "textarea";
 
-interface FormControl {
+export interface FormControl {
   name: string;
   label: string;
   placeholder?: string;

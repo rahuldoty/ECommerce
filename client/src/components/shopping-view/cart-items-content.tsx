@@ -34,7 +34,7 @@ function UserCartItemsContent({ cartItem }: UserCartItemsContentProps) {
   // ---- Update Quantity ----
   function handleUpdateQuantity(item: CartItem, typeOfAction: UpdateAction) {
     if (typeOfAction === "plus") {
-      const getCartItems = cartItems.items || [];
+      const getCartItems = cartItems || [];
 
       if (getCartItems.length) {
         const indexOfCurrentCartItem = getCartItems.findIndex(
@@ -46,12 +46,13 @@ function UserCartItemsContent({ cartItem }: UserCartItemsContentProps) {
         );
 
         if (getCurrentProductIndex > -1) {
-          const getTotalStock = productList[getCurrentProductIndex].totalStock;
+          const product = productList[getCurrentProductIndex];
+          const totalStock = product?.totalStock ?? 0;
 
           if (indexOfCurrentCartItem > -1) {
             const getQuantity = getCartItems[indexOfCurrentCartItem].quantity;
 
-            if (getQuantity + 1 > getTotalStock) {
+            if (getQuantity + 1 > totalStock) {
               toast({
                 title: `Only ${getQuantity} quantity can be added for this item`,
                 variant: "destructive",

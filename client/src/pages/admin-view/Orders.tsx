@@ -1,5 +1,4 @@
-// AUTO-CONVERTED: extension changed to TypeScript. Please review and add explicit types.
-import AdminOrdersView from "@/components/admin-view/Orders";
+import AdminOrdersView from "@/components/admin-view/orders";
 
 function AdminOrders() {
   return (

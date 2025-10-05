@@ -64,37 +64,43 @@ function Address({ setCurrentSelectedAddress, selectedId }: AddressProps) {
           addressId: currentEditedId,
           formData,
         })
-      ).then((data) => {
-        if (data?.payload?.success) {
-          dispatch(fetchAllAddresses(user?.id ?? ""));
-          setCurrentEditedId(null);
-          setFormData(initialAddressFormData);
-          toast({ title: "Address updated successfully" });
-        }
-      });
+      )
+        .unwrap()
+        .then((res) => {
+          if (res.success) {
+            dispatch(fetchAllAddresses(user?.id ?? ""));
+            setCurrentEditedId(null);
+            setFormData(initialAddressFormData);
+            toast({ title: "Address updated successfully" });
+          }
+        });
     } else {
       dispatch(
         addNewAddress({
           ...formData,
           userId: user?.id ?? "",
         })
-      ).then((data) => {
-        if (data?.payload?.success) {
-          dispatch(fetchAllAddresses(user?.id ?? ""));
-          setFormData(initialAddressFormData);
-          toast({ title: "Address added successfully" });
-        }
-      });
+      )
+        .unwrap()
+        .then((res) => {
+          if (res.success) {
+            dispatch(fetchAllAddresses(user?.id ?? ""));
+            setFormData(initialAddressFormData);
+            toast({ title: "Address added successfully" });
+          }
+        });
     }
   }
 
   function handleDeleteAddress(address: AddressInfo) {
-    dispatch(deleteAddress({ userId: user?.id ?? "", addressId: address._id })).then((data) => {
-      if (data?.payload?.success) {
-        dispatch(fetchAllAddresses(user?.id ?? ""));
-        toast({ title: "Address deleted successfully" });
-      }
-    });
+    dispatch(deleteAddress({ userId: user?.id ?? "", addressId: address._id }))
+      .unwrap()
+      .then((res) => {
+        if (res.success) {
+          dispatch(fetchAllAddresses(user?.id ?? ""));
+          toast({ title: "Address deleted successfully" });
+        }
+      });
   }
 
   function handleEditAddress(address: AddressInfo) {

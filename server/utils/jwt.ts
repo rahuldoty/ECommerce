@@ -3,6 +3,7 @@ const jwt = require('jsonwebtoken')
 
 // Generate JWT
 export const generateToken = (user) => {
+  const secret = process.env.SECRET_KEY || 'dev_super_secret_key_change_me';
   return jwt.sign(
     {
       id: user._id,
@@ -10,7 +11,7 @@ export const generateToken = (user) => {
       email: user.email,
       userName: user.userName,
     },
-    process.env.SECRET_KEY, // 🔑 from .env
+    secret, // 🔑 from .env or fallback for dev
     { expiresIn: "60m" } // token expiry
   );
 };
@@ -18,7 +19,8 @@ export const generateToken = (user) => {
 // Verify JWT
 export const verifyToken = (token:string) => {
   try {
-    return jwt.verify(token, process.env.SECRET_KEY);
+    const secret = process.env.SECRET_KEY || 'dev_super_secret_key_change_me';
+    return jwt.verify(token, secret);
   } catch (err) {
     return null; // invalid/expired token
   }
